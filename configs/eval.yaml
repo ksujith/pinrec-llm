@@ -1,0 +1,12 @@
+# Evaluation: NDCG@k, MRR, Hit@k over the held-out test targets
+eval_file: data/processed/eval.jsonl
+popularity_file: data/processed/popularity.json
+output_file: runs/eval/results.json
+
+ranker: model                  # model | popularity | random (or use --ranker)
+model_name: Qwen/Qwen2.5-1.5B-Instruct
+adapter: runs/dpo/final        # remove to evaluate the raw base model
+max_new_tokens: 128
+max_examples: 500              # remove to evaluate all users
+ks: [1, 5, 10]
+seed: 42

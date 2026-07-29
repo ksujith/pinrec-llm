@@ -1,0 +1,17 @@
+# Instruction tuning (SFT) with LoRA
+model_name: Qwen/Qwen2.5-1.5B-Instruct
+train_file: data/processed/sft.jsonl
+output_dir: runs/sft
+# max_examples: 2000        # uncomment for a quick smoke run
+
+epochs: 2
+batch_size: 2
+grad_accum: 8
+learning_rate: 2.0e-4
+max_seq_length: 2048
+seed: 42
+
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+report_to: none
