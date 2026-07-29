@@ -11,9 +11,9 @@ dist/
 venv/
 .env
 
-# Data & artifacts
-data/
-runs/
+# Data & artifacts (repo-root only; src/pinrec_llm/data is source code)
+/data/
+/runs/
 checkpoints/
 wandb/
 *.ckpt
